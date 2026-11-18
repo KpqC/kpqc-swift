@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name = "KpqC"
-  spec.version = "0.2.1"
+  spec.version = "0.2.2"
   spec.summary = "Swift APIs for AIMer, HAETAE, NTRU+, and SMAUG-T."
   spec.description = <<-DESC
     Pure Swift implementations of the AIMer and HAETAE signature schemes and

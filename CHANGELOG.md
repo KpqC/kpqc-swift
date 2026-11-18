@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+- Replaced the bundled native cores with pure Swift implementations.
+- Added full Swift KAT coverage for all 1,600 shared test vectors.
+- Removed the C build and source-generation steps from SwiftPM and CocoaPods.
+- Made immutable algorithm descriptors `Sendable` and added strict concurrency CI checks.
+- Added best-effort clearing of temporary secret buffers at the public API boundary.
+
 ## 0.2.1
 
 - Synchronized HAETAE with the pinned upstream reference implementation.

@@ -17,7 +17,7 @@ Add `https://github.com/KpqC/kpqc-swift` as a package dependency and select
 the `KpqC` product, or add it to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/KpqC/kpqc-swift.git", from: "0.2.1")
+.package(url: "https://github.com/KpqC/kpqc-swift.git", from: "0.2.2")
 ```
 
 ### CocoaPods
