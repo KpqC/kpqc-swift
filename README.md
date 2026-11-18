@@ -1,6 +1,6 @@
 # KpqC
 
-KpqC provides safe, synchronous Swift APIs for the AIMer and HAETAE signature
+KpqC provides pure Swift, synchronous APIs for the AIMer and HAETAE signature
 schemes and the NTRU+ and SMAUG-T key encapsulation mechanisms (KEMs).
 
 ## Runtime support
@@ -17,7 +17,7 @@ Add `https://github.com/KpqC/kpqc-swift` as a package dependency and select
 the `KpqC` product, or add it to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/KpqC/kpqc-swift.git", from: "0.2.0")
+.package(url: "https://github.com/KpqC/kpqc-swift.git", from: "0.2.1")
 ```
 
 ### CocoaPods
@@ -32,8 +32,8 @@ Then run `pod install` and import the module:
 import KpqC
 ```
 
-KpqC 0.2.0 uses AIM3. AIMer keys and signatures from the 0.1.x AIM2 release
-are not compatible with this version.
+KpqC 0.2.0 and later use AIM3. AIMer keys and signatures from the 0.1.x AIM2
+release are not compatible with these versions.
 
 ## Available schemes
 
@@ -114,7 +114,7 @@ precondition(inboundSecret == outbound.sharedSecret)
 ## Data and failures
 
 Inputs and outputs use `Data`. Each algorithm exposes an `id` and a `sizes`
-value. Incorrect key or ciphertext lengths and native failures throw
+value. Incorrect key or ciphertext lengths and algorithm failures throw
 `KpqCError`. Signature verification returns `false` for an invalid signature.
 
 ### Parameter sizes
@@ -163,8 +163,9 @@ KPQC_TEST_VECTORS=../kpqc-test-vectors ./scripts/test.sh
 
 ## Distribution
 
-The pod includes the bundled native sources. Each parameter set is compiled
-with its upstream configuration macros and isolated C symbols.
+The package is implemented in Swift and does not require a bundled C library or
+a separate native build step. Integer serialization and algorithm arithmetic
+use explicit byte ordering so results do not depend on the host byte order.
 
 `KeyPair.dispose()` and `EncapsulatedSecret.dispose()` overwrite their secret
 data on a best-effort basis. The caller is responsible for clearing the value
@@ -172,10 +173,10 @@ returned directly by `decapsulate`.
 
 ## Security
 
-The native cores are compiled from the upstream algorithm implementations. This
-package has not received an independent security audit and does not provide a
-constant-time execution guarantee. Assess those constraints before using it
-with sensitive production keys.
+The implementations are derived from the published algorithm reference
+implementations. This package has not received an independent security audit
+and does not provide a constant-time execution guarantee. Assess those
+constraints before using it with sensitive production keys.
 
 Third-party licenses and attributions are listed in
 [THIRD_PARTY_NOTICES.md](https://github.com/KpqC/kpqc-swift/blob/main/THIRD_PARTY_NOTICES.md).

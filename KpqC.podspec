@@ -3,8 +3,8 @@ Pod::Spec.new do |spec|
   spec.version = "0.2.1"
   spec.summary = "Swift APIs for AIMer, HAETAE, NTRU+, and SMAUG-T."
   spec.description = <<-DESC
-    Synchronous Swift bindings for the bundled AIMer and HAETAE signature
-    schemes and NTRU+ and SMAUG-T key encapsulation mechanisms (KEMs).
+    Pure Swift implementations of the AIMer and HAETAE signature schemes and
+    NTRU+ and SMAUG-T key encapsulation mechanisms (KEMs).
   DESC
   spec.homepage = "https://github.com/KpqC/kpqc-swift"
   spec.license = { type: "MIT", file: "LICENSE" }
@@ -21,25 +21,11 @@ Pod::Spec.new do |spec|
   spec.tvos.deployment_target = "15.0"
   spec.watchos.deployment_target = "9.0"
 
-  spec.source_files = [
-    "Sources/KpqC/**/*.swift",
-    "Sources/KpqCCore/Generated/**/*.c",
-    "native/csrc/secure_zero.c",
-    "Sources/KpqCCore/include/KpqCCore.h"
-  ]
-  spec.public_header_files = "Sources/KpqCCore/include/KpqCCore.h"
+  spec.source_files = "Sources/KpqC/**/*.swift"
   spec.preserve_paths = [
-    "Sources/KpqCCore/Generated/**/*.h",
-    "native/csrc/*",
+    "LICENSES/*",
     "THIRD_PARTY_NOTICES.md",
-    "scripts/generate_native_sources.rb",
-    "vendor/**/*"
   ]
-  spec.compiler_flags = "-O2 -fvisibility=hidden -fno-strict-aliasing -w"
-  spec.pod_target_xcconfig = {
-    "CLANG_C_LANGUAGE_STANDARD" => "c11",
-    "HEADER_SEARCH_PATHS" => "$(inherited) \"$(PODS_TARGET_SRCROOT)\""
-  }
 
   spec.test_spec "Tests" do |test_spec|
     test_spec.ios.deployment_target = "15.0"
