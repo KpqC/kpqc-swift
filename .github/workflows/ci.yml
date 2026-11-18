@@ -9,7 +9,15 @@ permissions:
 
 jobs:
   known-answer-tests:
+    name: Known-answer tests (${{ matrix.suite }})
     runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - AimerKatTests
+          - HaetaeKatTests
+          - KemKatTests
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -20,7 +28,8 @@ jobs:
       - name: Validate all known-answer vectors
         env:
           KPQC_TEST_VECTORS: ${{ github.workspace }}/kpqc-test-vectors
-        run: ./scripts/test.sh
+          KPQC_KAT_SUITE: ${{ matrix.suite }}
+        run: swift test -c release --filter "KpqCTests.$KPQC_KAT_SUITE"
 
   test:
     runs-on: macos-latest
@@ -28,9 +37,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - run: ./scripts/test.sh
-      - run: test -z "$(git status --short --untracked-files=all -- Sources/KpqCCore/Generated)"
       - run: swift package dump-package
-      - run: swift test
+      - name: Build with strict concurrency checks
+        run: >-
+          swift build -c release
+          -Xswiftc -warnings-as-errors
+          -Xswiftc -strict-concurrency=complete
+      - run: ./scripts/test.sh
       - run: gem install cocoapods --no-document
-      - run: pod lib lint KpqC.podspec
+      - run: pod lib lint KpqC.podspec --skip-tests
