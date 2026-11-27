@@ -114,8 +114,9 @@ precondition(inboundSecret == outbound.sharedSecret)
 ## Data and failures
 
 Inputs and outputs use `Data`. Each algorithm exposes an `id` and a `sizes`
-value. Incorrect key or ciphertext lengths and algorithm failures throw
-`KpqCError`. Signature verification returns `false` for an invalid signature.
+value. Incorrect key or ciphertext lengths, contexts longer than 255 bytes,
+and algorithm failures throw `KpqCError`. Signature verification returns `false`
+for invalid signatures, including signatures of the wrong length.
 
 ### Parameter sizes
 
@@ -147,7 +148,7 @@ All sizes are in bytes.
 | `smaugt256` | 1,440 | 1,728 | 1,376 | 32 |
 | `timer` | 672 | 832 | 608 | 32 |
 
-Methods reject values of the wrong size. NTRU+ rejects an invalid ciphertext.
+NTRU+ rejects an invalid ciphertext.
 SMAUG-T performs implicit rejection and returns a replacement secret instead;
 that value will not equal the sender's shared secret.
 
